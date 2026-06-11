@@ -159,7 +159,7 @@ async def run_agent(server: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Remote desktop controlled-side agent")
-    parser.add_argument("--server", default="ws://127.0.0.1:8000", help="服务地址，例如 ws://公网IP:8000")
+    parser.add_argument("--server", default="ws://127.0.0.1:10000", help="服务地址，例如 ws://公网IP:10000")
     parser.add_argument(
         "--disable-failsafe",
         action="store_true",

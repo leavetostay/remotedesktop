@@ -28,6 +28,7 @@ function setConnected(connected) {
   disconnectBtn.disabled = !connected;
   form.querySelector("button[type='submit']").disabled = connected;
   emptyState.classList.toggle("hidden", connected);
+  if (!connected) exitFullscreen();
   if (connected) canvas.focus();
 }
 
@@ -51,6 +52,16 @@ async function toggleFullscreen() {
     }
   } catch (error) {
     setStatus(`全屏失败: ${error.message}`);
+  }
+}
+
+async function exitFullscreen() {
+  if (document.fullscreenElement) {
+    try {
+      await document.exitFullscreen();
+    } catch (error) {
+      setStatus(`退出全屏失败: ${error.message}`);
+    }
   }
 }
 
@@ -162,6 +173,9 @@ fpsSelect.addEventListener("change", sendQuality);
 scaleSelect.addEventListener("change", sendQuality);
 
 canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+canvas.addEventListener("dblclick", () => {
+  if (!fullscreenBtn.disabled) toggleFullscreen();
+});
 canvas.addEventListener("mousedown", (event) => {
   pointerDown = true;
   canvas.focus();
@@ -184,6 +198,19 @@ canvas.addEventListener(
   { passive: false },
 );
 canvas.addEventListener("keydown", (event) => {
+  if (event.ctrlKey && event.altKey && event.key.toLowerCase() === "f") {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!fullscreenBtn.disabled) toggleFullscreen();
+    return;
+  }
   event.preventDefault();
   send({ type: "input", event: "key", key: event.key });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.ctrlKey && event.altKey && event.key.toLowerCase() === "f") {
+    event.preventDefault();
+    if (!fullscreenBtn.disabled) toggleFullscreen();
+  }
 });
