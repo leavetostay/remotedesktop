@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Remote Desktop Core</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar" aria-label="连接控制">
+        <div class="brand">
+          <span class="mark"></span>
+          <div>
+            <h1>远程桌面</h1>
+            <p id="status">未连接</p>
+          </div>
+        </div>
+
+        <form id="connectForm" class="connect">
+          <input id="codeInput" inputmode="numeric" maxlength="6" placeholder="连接码" autocomplete="off" />
+          <button type="submit">连接</button>
+          <button id="fullscreenBtn" type="button" disabled>全屏</button>
+          <button id="disconnectBtn" type="button" disabled>断开</button>
+        </form>
+
+        <div class="quality" aria-label="画质设置">
+          <label>
+            帧率
+            <select id="fpsSelect">
+              <option value="4">4 FPS</option>
+              <option value="8" selected>8 FPS</option>
+              <option value="15">15 FPS</option>
+              <option value="24">24 FPS</option>
+            </select>
+          </label>
+          <label>
+            分辨率
+            <select id="scaleSelect">
+              <option value="0.5">50%</option>
+              <option value="0.75" selected>75%</option>
+              <option value="1">100%</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="stage">
+        <canvas id="screen" width="1280" height="720" tabindex="0"></canvas>
+        <div id="emptyState" class="empty">输入被控端连接码开始</div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
