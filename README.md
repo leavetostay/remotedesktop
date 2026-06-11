@@ -27,6 +27,8 @@ chmod +x ./start_linux.sh
 ./start_linux.sh server
 ```
 
+Linux 脚本默认后台运行，日志写入 `run/server.log`，PID 写入 `run/server.pid`。
+
 默认监听 `0.0.0.0:10000`。同一局域网内其他电脑可访问 `http://服务端IP:10000`。
 
 ## 启动被控端
@@ -43,6 +45,8 @@ Linux:
 ./start_linux.sh agent ws://服务端IP:10000
 ```
 
+Linux 脚本默认后台运行，日志写入 `run/agent.log`，PID 写入 `run/agent.pid`。
+
 命令行会显示 6 位连接码。
 
 PyAutoGUI 默认保留安全保护：鼠标移动到屏幕四角时会触发 fail-safe。当前程序会忽略这次输入并保持连接。若你在完全受信任环境中需要关闭它，可以直接运行：
@@ -55,6 +59,14 @@ Linux:
 
 ```bash
 ./start_linux.sh agent-no-failsafe ws://服务端IP:10000
+```
+
+Linux 查看状态和停止：
+
+```bash
+./start_linux.sh status
+./start_linux.sh stop-server
+./start_linux.sh stop-agent
 ```
 
 ## 连接控制端
